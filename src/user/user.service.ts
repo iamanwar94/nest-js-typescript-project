@@ -1,7 +1,7 @@
 import {
   BadRequestException,
   ConflictException,
-  Injectable
+  Injectable,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
@@ -24,5 +24,9 @@ export class UserService {
       }
       throw new BadRequestException('Something went wrong');
     }
+  }
+
+  async findByEmail(email: string): Promise<User | null> {
+    return this.userModel.findOne({ email }).exec();
   }
 }
